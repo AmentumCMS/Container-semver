@@ -133,12 +133,6 @@ jobs:
           ls -lAhS *
           echo -e "\nDirectory Size"
           du -hd1 .
-          echo -e "\nSha256 Sums"
-          cd binaries
-          sha256sum -c *.sha || exit 1
-          echo -e "\nTar Status"
-          tar -tzvf *ovftool*.tgz
-          cd ..
           echo -e "\nDockerfile"
           cat Dockerfile
 
@@ -279,20 +273,6 @@ jobs:
 
       - name: Copy Markdowns to ${{ vars.COLLECTOR }} ISO
         run: cp -v *.md ${{ vars.COLLECTOR }}/
-
-      - name: Download Binaries
-        run: |
-          echo -e "\nWorking with github repo vmware/govmomi\n"
-          echo -e "Listing last release: $(gh release list -R vmware/govmomi | head -n1)"
-          echo -e "\nDownloading Latest to binaries"
-          gh release download \
-            -p "*Windows_x86_64*" \
-            -p "*Linux_x86_64*" \
-            -p "*linux_amd64*" \
-            -D binaries \
-            -R vmware/govmomi
-          cd binaries
-          echo -e "\nDirectory Listing $(ls -1Ssh)\n"
 
       - name: Show Artifacts
         run: ls -Alh ${{ vars.COLLECTOR }}/*
